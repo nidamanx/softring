@@ -67,8 +67,9 @@ on its own (usually within a few days).
 - The **emulator test** runs only by hand (*Actions → Emulator smoke test → Run
   workflow*); the *Only this API level* field runs a single level (e.g. `30`).
   API 37 is experimental and runs only when asked for by name (`37.0`).
-- **Dependabot** pull requests: merge them on GitHub once their Build is green, then
-  bring the local copy up to date (`git pull --ff-only origin main`).
+- **Dependabot** opens one pull request a month with all the action updates together:
+  merge it on GitHub once its Build and CodeQL are green, then bring the local copy up
+  to date (`git pull --ff-only origin main`).
 - The **icon** is generated: edit `art/generate_icon.py`, then run
   `python3 art/generate_icon.py` (needs `cairosvg` for the store PNG).
 - The store **feature graphic** (1024×500, five languages, tagline taken from the

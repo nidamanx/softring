@@ -1,11 +1,9 @@
-# Keep Linux line endings: Windows CRLF would break the shell scripts (bash: $'\r'),
-# gradlew included. Only the Windows wrapper keeps CRLF.
+# Keep Linux line endings: CRLF would break shell scripts (bash: $'\r')
 * text=auto eol=lf
 *.sh text eol=lf
-gradlew text eol=lf
 *.bat text eol=crlf
 
 # Binary files: never touch their bytes
-*.jar binary
 *.png binary
-*.enc binary
+*.jpg binary
+*.jar binary

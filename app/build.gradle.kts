@@ -1,10 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 // The release APK is always built unsigned (as F-Droid needs for its reproducibility
@@ -84,12 +81,6 @@ android {
         // targetSdk must stay at 36: with 37, Android 17 would also require
         // while-in-use capability for VolumeService (see VolumeService)
         disable += "OldTargetApi"
-    }
-}
-
-kotlin {
-    compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 

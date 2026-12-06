@@ -2,7 +2,7 @@
 
 // Versions are pinned on purpose: reproducible builds (F-Droid) require
 // the exact same toolchain on every machine. Never use dynamic versions.
+// Kotlin is built into AGP 9: its default Kotlin version comes with the AGP version.
 plugins {
-    id("com.android.application") version "8.12.2" apply false
-    id("org.jetbrains.kotlin.android") version "2.1.20" apply false
+    id("com.android.application") version "9.5.3" apply false
 }

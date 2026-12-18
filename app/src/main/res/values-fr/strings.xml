@@ -46,6 +46,13 @@
     <string name="tile_until">Jusqu\'à %1$s</string>
     <string name="tile_from">À partir de %1$s</string>
     <string name="tile_skipped">Suspendu jusqu\'à %1$s</string>
+    <string name="shortcut_skip_short">Suspendre</string>
+    <string name="shortcut_cancel_short">Annuler</string>
+    <string name="shortcut_cancel_long">Annuler la suspension</string>
+    <string name="shortcut_on_short">Activer</string>
+    <string name="shortcut_on_long">Activer SoftRing</string>
+    <string name="shortcut_off_short">Désactiver</string>
+    <string name="shortcut_off_long">Désactiver SoftRing</string>
     <string name="add_tile">Ajouter aux Réglages rapides</string>
     <string name="volume_channel_name">Changement de volume</string>
     <string name="volume_notification_text">Changement du volume en cours</string>

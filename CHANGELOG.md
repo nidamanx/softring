@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - "Skip this time" on the status card: normal volume until the next start of your hours,
   for example when you expect a call at night. The Quick Settings tile shows until when.
+- Shortcuts on the app icon (long press): skip this time or cancel the skip, and switch
+  SoftRing on or off.
 
 ### Changed
 

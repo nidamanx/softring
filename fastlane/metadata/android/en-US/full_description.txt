@@ -7,6 +7,7 @@ Android modes, such as “Do Not Disturb”, already let you choose who can reac
 <li>Hours you choose</li>
 <li>Or “Always”: the volume stays lowered until you turn it off, for example at the office</li>
 <li>Skip this time: normal volume until the next start, for example when you expect a call at night</li>
+<li>Shortcuts on the app icon (long press): skip this time, switch on or off</li>
 <li>Hear it first: releasing a slider plays the sound at that level (Android 9+)</li>
 <li>Follows its own hours, not your Android modes: set them to match your sleep mode, even during the day (e.g. 10:00–17:00)</li>
 <li>Separate lowered volume for calls and for messages and notifications</li>

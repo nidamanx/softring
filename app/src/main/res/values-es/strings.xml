@@ -46,6 +46,13 @@
     <string name="tile_until">Fin %1$s</string>
     <string name="tile_from">Inicio %1$s</string>
     <string name="tile_skipped">Omitido hasta %1$s</string>
+    <string name="shortcut_skip_short">Omitir</string>
+    <string name="shortcut_cancel_short">Cancelar</string>
+    <string name="shortcut_cancel_long">Cancelar la omisión</string>
+    <string name="shortcut_on_short">Encender</string>
+    <string name="shortcut_on_long">Encender SoftRing</string>
+    <string name="shortcut_off_short">Apagar</string>
+    <string name="shortcut_off_long">Apagar SoftRing</string>
     <string name="add_tile">Añadir a Ajustes rápidos</string>
     <string name="volume_channel_name">Cambio de volumen</string>
     <string name="volume_notification_text">Cambiando el volumen</string>

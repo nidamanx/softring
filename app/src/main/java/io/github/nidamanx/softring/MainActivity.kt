@@ -119,6 +119,8 @@ class MainActivity : Activity() {
         findViewById<View>(R.id.btn_info).setOnClickListener {
             startActivity(Intent(this, InfoActivity::class.java))
         }
+        // Only on the first creation: a rotation must not repeat the shortcut's action
+        if (savedInstanceState == null) handleShortcut(intent)
         // A rotation recreates the screen: reopen the time picker the user was using
         savedInstanceState?.getBundle(KEY_TIME_DIALOG)?.let {
             pickTime(savedInstanceState.getBoolean(KEY_TIME_DIALOG_END), it)
@@ -162,6 +164,8 @@ class MainActivity : Activity() {
         }
         // The Quick Settings tile may have switched SoftRing on or off meanwhile
         switchEnabled.isChecked = settings.enabled
+        // Cheap when nothing changed; catches a new app language, for example
+        Shortcuts.update(this)
         render()
     }
 
@@ -294,11 +298,37 @@ class MainActivity : Activity() {
      * the next start of the hours that are not skipped; tapping again cancels it.
      */
     private fun toggleSkip() {
-        val now = ZonedDateTime.now()
-        val skipping = settings.skipEndAt(now) != null
-        settings.skippedUntil = if (skipping) null else settings.window.skipEnd(now)?.toInstant()
-        Engine.refresh(this, "skip")
+        setSkip(settings.skipEndAt(ZonedDateTime.now()) == null)
         render()
+    }
+
+    private fun setSkip(skip: Boolean) {
+        val now = ZonedDateTime.now()
+        settings.skippedUntil = if (skip) settings.window.skipEnd(now)?.toInstant() else null
+        Engine.refresh(this, "skip")
+    }
+
+    /**
+     * The action of an app shortcut ([Shortcuts]). Only through the alias that is not
+     * exported: another app can open this screen, but not switch SoftRing off or skip.
+     * The screen then shows the new state (onResume).
+     */
+    private fun handleShortcut(intent: Intent?) {
+        if (intent?.component?.className != Shortcuts.TARGET) return
+        when (intent.action) {
+            // A shortcut pinned to the home screen may be older than the state: never extend a skip
+            Shortcuts.ACTION_SKIP -> {
+                val skipping = settings.skipEndAt(ZonedDateTime.now()) != null
+                if (settings.enabled && !settings.always && !skipping) setSkip(true)
+            }
+            Shortcuts.ACTION_CANCEL_SKIP -> setSkip(false)
+            Shortcuts.ACTION_TURN_ON, Shortcuts.ACTION_TURN_OFF -> {
+                val on = intent.action == Shortcuts.ACTION_TURN_ON
+                if (on) settings.dndCardDismissed = false
+                settings.enabled = on
+                Engine.refresh(this, "shortcut")
+            }
+        }
     }
 
     private fun requestExactAlarms() {

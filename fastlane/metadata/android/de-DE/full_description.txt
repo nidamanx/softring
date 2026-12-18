@@ -7,6 +7,7 @@ Die Android-Modi, wie „Bitte nicht stören“, legen bereits fest, wer dich na
 <li>Frei wählbare Zeit</li>
 <li>Oder „Immer“: die Lautstärke bleibt gesenkt, bis du es ausschaltest, zum Beispiel im Büro</li>
 <li>Diesmal aussetzen: normale Lautstärke bis zum nächsten Beginn, zum Beispiel wenn du nachts einen Anruf erwartest</li>
+<li>Verknüpfungen am App-Symbol (lange drücken): diesmal aussetzen, ein- oder ausschalten</li>
 <li>Erst hören: beim Loslassen eines Reglers erklingt der Ton in dieser Lautstärke (Android 9+)</li>
 <li>Folgt einer eigenen Zeit, nicht den Android-Modi: stelle sie wie deinen Schlafmodus ein, auch tagsüber (z. B. 10:00–17:00)</li>
 <li>Getrennte gesenkte Lautstärke für Anrufe sowie für Nachrichten und Benachrichtigungen</li>

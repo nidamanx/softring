@@ -46,6 +46,16 @@
             </intent-filter>
         </activity>
 
+        <!--
+            Target of the app shortcuts (long press on the icon): the main screen, which
+            does the shortcut's action only when opened through this alias. Not exported,
+            so other apps cannot use it; the system starts shortcuts on behalf of the app.
+        -->
+        <activity-alias
+            android:name=".ShortcutTarget"
+            android:exported="false"
+            android:targetActivity=".MainActivity" />
+
         <!-- About page, opened from the main screen only -->
         <activity
             android:name=".InfoActivity"

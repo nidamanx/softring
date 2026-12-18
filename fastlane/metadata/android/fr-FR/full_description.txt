@@ -7,6 +7,7 @@ Les modes d'Android, comme « Ne pas déranger », permettent déjà de choisir 
 <li>Heures au choix</li>
 <li>Ou « Toujours » : le volume reste réduit jusqu'à ce que vous le désactiviez, par exemple au bureau</li>
 <li>Suspendre cette fois : volume normal jusqu'au début suivant, par exemple si vous attendez un appel la nuit</li>
+<li>Raccourcis sur l'icône (appui long) : suspendre cette fois, activer ou désactiver</li>
 <li>Écoutez d'abord : en relâchant un curseur, le son est joué à ce niveau (Android 9+)</li>
 <li>Suit ses propres horaires, pas les modes d'Android : réglez-les comme votre mode de sommeil, même en journée (ex. 10:00–17:00)</li>
 <li>Volume réduit distinct pour les appels et pour les messages et notifications</li>

@@ -51,6 +51,15 @@
     <string name="tile_until">Until %1$s</string>
     <string name="tile_from">From %1$s</string>
     <string name="tile_skipped">Skipped until %1$s</string>
+    <!-- Shortcuts on the app icon (long press): short and long labels; the skip ones reuse
+         skip_until and skip_next -->
+    <string name="shortcut_skip_short">Skip</string>
+    <string name="shortcut_cancel_short">Cancel</string>
+    <string name="shortcut_cancel_long">Cancel the skip</string>
+    <string name="shortcut_on_short">Turn on</string>
+    <string name="shortcut_on_long">Turn SoftRing on</string>
+    <string name="shortcut_off_short">Turn off</string>
+    <string name="shortcut_off_long">Turn SoftRing off</string>
     <string name="add_tile">Add to Quick Settings</string>
     <string name="volume_channel_name">Volume change</string>
     <string name="volume_notification_text">Changing the volume</string>

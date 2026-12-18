@@ -9,7 +9,8 @@ import java.time.ZonedDateTime
 object Engine {
 
     /**
-     * Apply the correct volume state for "now", schedule the next change, refresh the tile.
+     * Apply the correct volume state for "now", schedule the next change, refresh the tile
+     * and the app shortcuts.
      * [source] only labels the event in the debug diary.
      */
     fun refresh(context: Context, source: String, now: ZonedDateTime = ZonedDateTime.now()) {
@@ -17,6 +18,7 @@ object Engine {
         VolumeController(context).applyCurrentState(now)
         AlarmScheduler(context).scheduleNext(now)
         SoftRingTileService.requestUpdate(context)
+        Shortcuts.update(context)
     }
 
     /**
@@ -35,5 +37,6 @@ object Engine {
         DebugLog.add(context) { "$source: volume service NOT started" }
         AlarmScheduler(context).scheduleNext()
         SoftRingTileService.requestUpdate(context)
+        Shortcuts.update(context)
     }
 }

@@ -46,6 +46,13 @@
     <string name="tile_until">Bis %1$s</string>
     <string name="tile_from">Ab %1$s</string>
     <string name="tile_skipped">Ausgesetzt bis %1$s</string>
+    <string name="shortcut_skip_short">Aussetzen</string>
+    <string name="shortcut_cancel_short">Abbrechen</string>
+    <string name="shortcut_cancel_long">Aussetzen abbrechen</string>
+    <string name="shortcut_on_short">Einschalten</string>
+    <string name="shortcut_on_long">SoftRing einschalten</string>
+    <string name="shortcut_off_short">Ausschalten</string>
+    <string name="shortcut_off_long">SoftRing ausschalten</string>
     <string name="add_tile">Zu den Schnelleinstellungen hinzufügen</string>
     <string name="volume_channel_name">Lautstärkeänderung</string>
     <string name="volume_notification_text">Lautstärke wird geändert</string>

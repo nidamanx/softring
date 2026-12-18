@@ -72,7 +72,7 @@ jobs:
           if [[ -z $DEBUG_KEYSTORE_BASE64 || -z $DEBUG_KEYSTORE_PASSWORD ]]; then
             # Pull requests (e.g. Dependabot) get no secrets: SDK key, no error
             if [[ $GITHUB_REPOSITORY == nidamanx/softring && $GITHUB_EVENT_NAME != pull_request ]]; then
-              echo "::error::The DEBUG_KEYSTORE_BASE64 or DEBUG_KEYSTORE_PASSWORD secret is missing (docs/MAINTAINING.md)."
+              echo "::error::The DEBUG_KEYSTORE_BASE64 or DEBUG_KEYSTORE_PASSWORD secret is missing."
               exit 1
             fi
             echo "No debug key here: the debug APK is signed with the SDK's own debug key."

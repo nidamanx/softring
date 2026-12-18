@@ -250,6 +250,10 @@ Requisiti: JDK 17 e Android SDK.
 
 Il risultato è un APK non firmato in `app/build/outputs/apk/release/`.
 
+`./gradlew assembleDebug` compila una versione di prova, **SoftRing-D**
+(`io.github.nidamanx.softring.dev`), un'app separata che si installa accanto a quella
+rilasciata. Accendine una sola alla volta: entrambe cambierebbero gli stessi volumi.
+
 ## Traduzioni
 
 I testi dell'app sono in `app/src/main/res/values-*/strings.xml`, quelli degli store
@@ -262,7 +266,6 @@ softring/
 ├── app/        l'app (Kotlin, solo API della piattaforma) e i suoi test
 ├── art/        icona, banner degli store e badge di installazione
 ├── config/     le sole autorizzazioni che l'APK può chiedere
-├── docs/       note per chi mantiene il progetto
 ├── fastlane/   testi e schermate degli store per lingua, changelog in inglese
 ├── fdroid/     bozza della ricetta di build per F-Droid
 ├── keystore/   impronte dei certificati di firma

@@ -245,6 +245,10 @@ Requirements: JDK 17 and the Android SDK.
 
 The result is an unsigned APK in `app/build/outputs/apk/release/`.
 
+`./gradlew assembleDebug` builds a test version, **SoftRing-D**
+(`io.github.nidamanx.softring.dev`), a separate app that installs next to the released
+one. Switch on only one of the two at a time: both would change the same volumes.
+
 ## Translations
 
 App texts are in `app/src/main/res/values-*/strings.xml`, store texts in
@@ -257,7 +261,6 @@ softring/
 ├── app/        the app (Kotlin, platform APIs only) and its unit tests
 ├── art/        icon, store banner and install badges
 ├── config/     the only permissions the APK may request
-├── docs/       notes for maintainers
 ├── fastlane/   store texts and screenshots per language, changelogs in English
 ├── fdroid/     draft of the F-Droid build recipe
 ├── keystore/   signing certificate fingerprints

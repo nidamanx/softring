@@ -315,6 +315,7 @@ class MainActivity : Activity() {
      */
     private fun handleShortcut(intent: Intent?) {
         if (intent?.component?.className != Shortcuts.TARGET) return
+        Shortcuts.reportUsed(this, intent.action)
         when (intent.action) {
             // A shortcut pinned to the home screen may be older than the state: never extend a skip
             Shortcuts.ACTION_SKIP -> {

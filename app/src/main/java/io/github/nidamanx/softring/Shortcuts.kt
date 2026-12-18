@@ -28,6 +28,9 @@ object Shortcuts {
     const val ACTION_TURN_ON = "io.github.nidamanx.softring.action.TURN_ON"
     const val ACTION_TURN_OFF = "io.github.nidamanx.softring.action.TURN_OFF"
 
+    private const val ID_SKIP = "skip"
+    private const val ID_POWER = "power"
+
     fun update(context: Context) {
         val settings = Settings(context)
         val now = ZonedDateTime.now()
@@ -37,9 +40,31 @@ object Shortcuts {
             skipping = settings.skipEndAt(now) != null, insideHours = window.contains(now),
         )
         val shortcuts = kinds.mapIndexed { rank, kind -> build(context, kind, rank, window) }
+        val manager = context.getSystemService(ShortcutManager::class.java) ?: return
+        // ShortcutManager must not be called on the main thread (it may read from disk)
+        Thread { publish(manager, shortcuts) }.start()
+    }
+
+    /** Tells the launcher a shortcut was used, so it can rank it (off the main thread too). */
+    fun reportUsed(context: Context, action: String?) {
+        val id = when (action) {
+            ACTION_SKIP, ACTION_CANCEL_SKIP -> ID_SKIP
+            ACTION_TURN_ON, ACTION_TURN_OFF -> ID_POWER
+            else -> return
+        }
+        val manager = context.getSystemService(ShortcutManager::class.java) ?: return
+        Thread {
+            try {
+                manager.reportShortcutUsed(id)
+            } catch (e: RuntimeException) {
+                Log.w("SoftRing", "Shortcut use not reported: ${e.message}")
+            }
+        }.start()
+    }
+
+    private fun publish(manager: ShortcutManager, shortcuts: List<ShortcutInfo>) {
         try {
-            val manager = context.getSystemService(ShortcutManager::class.java) ?: return
-            if (manager.dynamicShortcuts.map(::signature) == shortcuts.map(::signature)) return
+            if (manager.dynamicShortcuts.map { signature(it) } == shortcuts.map { signature(it) }) return
             manager.setDynamicShortcuts(shortcuts)
         } catch (e: RuntimeException) {
             // Phone not unlocked yet, or the update limit reached: the next refresh retries
@@ -76,8 +101,8 @@ object Shortcuts {
         // The same id for both forms of an action, so a shortcut pinned to the home screen
         // follows the state
         val id = when (kind) {
-            ShortcutKind.SKIP_UNTIL, ShortcutKind.SKIP_NEXT, ShortcutKind.CANCEL_SKIP -> "skip"
-            ShortcutKind.TURN_ON, ShortcutKind.TURN_OFF -> "power"
+            ShortcutKind.SKIP_UNTIL, ShortcutKind.SKIP_NEXT, ShortcutKind.CANCEL_SKIP -> ID_SKIP
+            ShortcutKind.TURN_ON, ShortcutKind.TURN_OFF -> ID_POWER
         }
         val intent = Intent(action)
             .setComponent(ComponentName(context, TARGET))

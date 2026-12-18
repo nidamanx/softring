@@ -40,6 +40,19 @@
         <item name="android:textColor">@color/on_warning_container</item>
     </style>
 
+    <!-- Outlined button on the status card (same colors in both themes) -->
+    <style name="Softring.StatusButton" parent="android:Widget.Material.Button.Borderless">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="android:background">@drawable/bg_status_button</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/status_button</item>
+    </style>
+
     <style name="Softring.SectionLabel">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>

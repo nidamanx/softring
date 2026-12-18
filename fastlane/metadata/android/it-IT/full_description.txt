@@ -6,6 +6,7 @@ Le modalità di Android, come “Non disturbare”, permettono già di scegliere
 <ul>
 <li>Orario a scelta</li>
 <li>Oppure “Sempre”: il volume resta ridotto finché non lo spegni, per esempio in ufficio</li>
+<li>Salta questa volta: volume normale fino all'inizio successivo, per esempio se aspetti una chiamata di notte</li>
 <li>Senti prima: rilasciando un cursore il suono si sente a quel livello (Android 9+)</li>
 <li>Segue il proprio orario, non le modalità di Android: impostalo come la tua modalità per il sonno, anche di giorno (es. 10:00–17:00)</li>
 <li>Volume ridotto separato per chiamate e per messaggi e notifiche</li>

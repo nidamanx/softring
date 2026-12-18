@@ -15,6 +15,12 @@
     <string name="status_active">Volume réduit jusqu\'à %1$s.</string>
     <string name="status_next">Le volume baisse à %1$s.</string>
     <string name="status_ringer_silent">En vibreur ou silencieux, le volume n\'est pas modifié.</string>
+    <string name="skip_until">Suspendre jusqu\'à %1$s</string>
+    <string name="skip_next">Suspendre cette fois</string>
+    <string name="skip_cancel">Annuler</string>
+    <string name="status_skipped_today">Suspendu : volume normal aujourd\'hui jusqu\'à %1$s.</string>
+    <string name="status_skipped_tomorrow">Suspendu : volume normal jusqu\'à demain %1$s.</string>
+    <string name="status_skipped_day">Suspendu : volume normal jusqu\'à %1$s %2$s.</string>
 
     <string name="perm_dnd_title">Pour baisser le volume pendant un mode</string>
     <string name="perm_dnd_text">Pendant qu\'un mode est actif (Heure du coucher, Ne pas déranger…), Android ne laisse changer le volume qu\'aux applications ayant « l\'accès à Ne pas déranger ». SoftRing ne l\'utilise que pour le volume : il ne lit ni ne modifie vos modes. Si vous n\'utilisez pas de modes, vous pouvez vous en passer.</string>
@@ -39,6 +45,7 @@
     <string name="tile_always">Toujours</string>
     <string name="tile_until">Jusqu\'à %1$s</string>
     <string name="tile_from">À partir de %1$s</string>
+    <string name="tile_skipped">Suspendu jusqu\'à %1$s</string>
     <string name="add_tile">Ajouter aux Réglages rapides</string>
     <string name="volume_channel_name">Changement de volume</string>
     <string name="volume_notification_text">Changement du volume en cours</string>

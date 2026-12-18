@@ -78,6 +78,8 @@ hours you choose.
 
 - **Hours you choose**, also across midnight or during the day, **or always**: lowered
   until you turn it off, for example at the office.
+- **Skip this time**: normal volume until the next start of your hours, for example
+  when you expect a call at night.
 - **Two lowered volumes**: one for calls, one for messages and notifications.
 - **Hear it first**: when you release a slider, the ringtone or notification sound
   plays briefly at that level (Android 9 and later).
@@ -175,6 +177,12 @@ To report a security problem, see [SECURITY.md](SECURITY.md).
 That is all: SoftRing changes the volume at the start and at the end of the hours,
 also after a reboot, or keeps it lowered until you turn it off with "Always".
 Changing a slider while the volume is lowered applies it immediately.
+
+To keep the normal volume once, for example when you expect a call at night, tap
+**Skip this time** on the status card (during the hours it reads "Skip until" the end
+time): the daytime volumes come back at once and the hours start again at the next
+start. Tap **Cancel** to undo it. Switching SoftRing off or changing the hours cancels it
+too.
 
 ## Modes and Do Not Disturb
 

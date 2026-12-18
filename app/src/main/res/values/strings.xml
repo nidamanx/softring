@@ -17,6 +17,14 @@
     <string name="status_active">Volume lowered until %1$s.</string>
     <string name="status_next">The volume goes down at %1$s.</string>
     <string name="status_ringer_silent">On vibrate or silent, the volume is not changed.</string>
+    <!-- "Skip this time": button on the status card, and the status while skipping. %1$s in
+         status_skipped_day is the day of the week -->
+    <string name="skip_until">Skip until %1$s</string>
+    <string name="skip_next">Skip this time</string>
+    <string name="skip_cancel">Cancel</string>
+    <string name="status_skipped_today">Skipped: normal volume today until %1$s.</string>
+    <string name="status_skipped_tomorrow">Skipped: normal volume until tomorrow at %1$s.</string>
+    <string name="status_skipped_day">Skipped: normal volume until %1$s at %2$s.</string>
 
     <string name="perm_dnd_title">To lower the volume during a mode</string>
     <string name="perm_dnd_text">While a mode is on (Bedtime, Do Not Disturb…), Android lets only apps with “Do Not Disturb access” change the volume. SoftRing uses it only for the volume: it does not read or change your modes. If you do not use modes, you can do without it.</string>
@@ -42,6 +50,7 @@
     <string name="tile_always">Always</string>
     <string name="tile_until">Until %1$s</string>
     <string name="tile_from">From %1$s</string>
+    <string name="tile_skipped">Skipped until %1$s</string>
     <string name="add_tile">Add to Quick Settings</string>
     <string name="volume_channel_name">Volume change</string>
     <string name="volume_notification_text">Changing the volume</string>

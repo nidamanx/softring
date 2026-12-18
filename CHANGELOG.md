@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- "Skip this time" on the status card: normal volume until the next start of your hours,
+  for example when you expect a call at night. The Quick Settings tile shows until when.
+
 ### Changed
 
 - The About page also explains the start-up permission (re-applying your hours after

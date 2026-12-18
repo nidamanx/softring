@@ -78,6 +78,8 @@ che scegli.
 
 - **Orario a scelta**, anche a cavallo della mezzanotte o di giorno, **oppure sempre**:
   volume ridotto finché non lo spegni, per esempio in ufficio.
+- **Salta questa volta**: volume normale fino al prossimo inizio dell'orario, per esempio
+  se aspetti una chiamata di notte.
 - **Due volumi ridotti**: uno per le chiamate, uno per messaggi e notifiche.
 - **Senti prima**: quando rilasci un cursore, la suoneria o il suono di notifica suona
   per un attimo a quel livello (da Android 9).
@@ -177,6 +179,12 @@ Per segnalare un problema di sicurezza, vedi [SECURITY.md](SECURITY.md).
 Fatto: SoftRing cambia il volume all'inizio e alla fine dell'orario, anche dopo un
 riavvio, oppure lo tiene ridotto finché non lo spegni con "Sempre". Se sposti un
 cursore mentre il volume è ridotto, il nuovo livello vale subito.
+
+Per tenere il volume normale una volta, per esempio se aspetti una chiamata di notte,
+tocca **Salta questa volta** nella scheda di stato (durante l'orario si legge "Salta fino
+alle ore" e l'ora di fine): i volumi di giorno tornano subito e l'orario riparte dal
+prossimo inizio. Tocca **Annulla** per tornare indietro. Anche spegnere SoftRing o cambiare
+l'orario annulla il salto.
 
 ## Modalità e Non disturbare
 

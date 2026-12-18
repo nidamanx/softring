@@ -6,6 +6,7 @@ Los modos de Android, como «No molestar», ya permiten elegir quién puede cont
 <ul>
 <li>Horario a elegir</li>
 <li>O «Siempre»: el volumen se queda reducido hasta que lo apagues, por ejemplo en la oficina</li>
+<li>Omitir esta vez: volumen normal hasta el siguiente inicio, por ejemplo si esperas una llamada de noche</li>
 <li>Escucha antes: al soltar un control se oye el sonido a ese nivel (Android 9+)</li>
 <li>Sigue su propio horario, no los modos de Android: ajústalo como tu modo de descanso, incluso de día (p. ej., 10:00–17:00)</li>
 <li>Volumen reducido separado para llamadas y para mensajes y notificaciones</li>

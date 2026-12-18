@@ -17,6 +17,7 @@ import android.os.Looper
 import android.provider.Settings as SystemSettings
 import android.text.format.DateFormat
 import android.view.View
+import android.widget.Button
 import android.widget.RadioGroup
 import android.widget.SeekBar
 import android.widget.Switch
@@ -24,6 +25,8 @@ import android.widget.TextView
 import android.widget.Toast
 import java.time.LocalTime
 import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
 
 /**
  * The main screen: on/off switch, when (hours or always), lowered volumes with a
@@ -48,6 +51,7 @@ class MainActivity : Activity() {
     private var timeDialogEditsEnd = false
 
     private lateinit var status: TextView
+    private lateinit var skipButton: Button
     private lateinit var switchEnabled: Switch
     private lateinit var valueStart: TextView
     private lateinit var valueEnd: TextView
@@ -74,6 +78,7 @@ class MainActivity : Activity() {
         notificationManager = getSystemService(NotificationManager::class.java)
 
         status = findViewById(R.id.status)
+        skipButton = findViewById(R.id.btn_skip)
         switchEnabled = findViewById(R.id.switch_enabled)
         valueStart = findViewById(R.id.value_start)
         valueEnd = findViewById(R.id.value_end)
@@ -110,6 +115,7 @@ class MainActivity : Activity() {
             render()
         }
         findViewById<View>(R.id.btn_add_tile).setOnClickListener { requestAddTile() }
+        skipButton.setOnClickListener { toggleSkip() }
         findViewById<View>(R.id.btn_info).setOnClickListener {
             startActivity(Intent(this, InfoActivity::class.java))
         }
@@ -135,7 +141,9 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        val lowered = settings.window.shouldBeLowered(ZonedDateTime.now(), settings.enabled, settings.always)
+        val lowered = settings.window.shouldBeLowered(
+            ZonedDateTime.now(), settings.enabled, settings.always, settings.skippedUntil,
+        )
         val dndAccess = notificationManager.isNotificationPolicyAccessGranted
         if (settings.nightActive != lowered) {
             // The state does not match the time: a daytime restore is pending (e.g. the
@@ -281,6 +289,18 @@ class MainActivity : Activity() {
         }
     }
 
+    /**
+     * "Skip this time": the volume goes back to the daytime one now (or stays there) until
+     * the next start of the hours that are not skipped; tapping again cancels it.
+     */
+    private fun toggleSkip() {
+        val now = ZonedDateTime.now()
+        val skipping = settings.skipEndAt(now) != null
+        settings.skippedUntil = if (skipping) null else settings.window.skipEnd(now)?.toInstant()
+        Engine.refresh(this, "skip")
+        render()
+    }
+
     private fun requestExactAlarms() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             startActivity(
@@ -298,10 +318,13 @@ class MainActivity : Activity() {
         valueEnd.text = formatTime(this, window.end)
 
         val always = settings.always
+        val now = ZonedDateTime.now()
+        val skipEnd = settings.skipEndAt(now)
         val state = when {
             !settings.enabled -> getString(R.string.status_off)
             always -> getString(R.string.status_always)
             !window.isValid -> getString(R.string.status_invalid)
+            skipEnd != null -> skippedText(now, skipEnd)
             // nightActive alone stays true while a daytime restore is being retried
             settings.nightActive && window.contains(LocalTime.now()) ->
                 getString(R.string.status_active, formatTime(this, window.end))
@@ -311,6 +334,13 @@ class MainActivity : Activity() {
             "$state\n${getString(R.string.status_ringer_silent)}"
         } else {
             state
+        }
+
+        skipButton.visibility = visibleIf(settings.enabled && !always && window.isValid)
+        skipButton.text = when {
+            skipEnd != null -> getString(R.string.skip_cancel)
+            window.contains(now) -> getString(R.string.skip_until, formatTime(this, window.end))
+            else -> getString(R.string.skip_next)
         }
 
         cardDnd.visibility = visibleIf(
@@ -354,6 +384,19 @@ class MainActivity : Activity() {
             val capped = daytime > 0 && seek.progress > daytime
             hint.visibility = visibleIf(capped)
             if (capped) hint.text = getString(R.string.volume_capped, daytime)
+        }
+    }
+
+    /** "Until 22:00 today / tomorrow / on Monday": a skip ends at most two days later. */
+    private fun skippedText(now: ZonedDateTime, end: ZonedDateTime): String {
+        val time = formatTime(this, end.toLocalTime())
+        return when (ChronoUnit.DAYS.between(now.toLocalDate(), end.toLocalDate())) {
+            0L -> getString(R.string.status_skipped_today, time)
+            1L -> getString(R.string.status_skipped_tomorrow, time)
+            else -> {
+                val day = DateTimeFormatter.ofPattern("EEEE", resources.configuration.locales[0]).format(end)
+                getString(R.string.status_skipped_day, day, time)
+            }
         }
     }
 

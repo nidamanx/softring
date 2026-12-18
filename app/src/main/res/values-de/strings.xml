@@ -15,6 +15,12 @@
     <string name="status_active">Lautstärke gesenkt bis %1$s.</string>
     <string name="status_next">Die Lautstärke wird um %1$s gesenkt.</string>
     <string name="status_ringer_silent">Bei Vibration oder lautlos wird die Lautstärke nicht geändert.</string>
+    <string name="skip_until">Aussetzen bis %1$s</string>
+    <string name="skip_next">Diesmal aussetzen</string>
+    <string name="skip_cancel">Abbrechen</string>
+    <string name="status_skipped_today">Ausgesetzt: normale Lautstärke heute bis %1$s.</string>
+    <string name="status_skipped_tomorrow">Ausgesetzt: normale Lautstärke bis morgen %1$s.</string>
+    <string name="status_skipped_day">Ausgesetzt: normale Lautstärke bis %1$s, %2$s.</string>
 
     <string name="perm_dnd_title">Um die Lautstärke während eines Modus zu senken</string>
     <string name="perm_dnd_text">Während ein Modus aktiv ist (Schlafenszeit, „Bitte nicht stören“…), dürfen nur Apps mit dem Zugriff auf „Bitte nicht stören“ die Lautstärke ändern. SoftRing nutzt ihn nur für die Lautstärke: Es liest und ändert deine Modi nicht. Wenn du keine Modi nutzt, kannst du darauf verzichten.</string>
@@ -39,6 +45,7 @@
     <string name="tile_always">Immer</string>
     <string name="tile_until">Bis %1$s</string>
     <string name="tile_from">Ab %1$s</string>
+    <string name="tile_skipped">Ausgesetzt bis %1$s</string>
     <string name="add_tile">Zu den Schnelleinstellungen hinzufügen</string>
     <string name="volume_channel_name">Lautstärkeänderung</string>
     <string name="volume_notification_text">Lautstärke wird geändert</string>

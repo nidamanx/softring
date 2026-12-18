@@ -9,6 +9,7 @@ import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import android.util.Log
 import java.time.LocalTime
+import java.time.ZonedDateTime
 
 /**
  * Quick Settings tile: shows whether SoftRing is on (and until when, Android 10+)
@@ -46,13 +47,20 @@ class SoftRingTileService : TileService() {
                 settings.always -> getString(R.string.tile_always)
                 // Start equals end: the app screen explains it
                 !window.isValid -> null
-                // Not from nightActive: on Android 17 VolumeService applies the night after onClick
-                window.contains(LocalTime.now()) -> getString(R.string.tile_until, formatTime(this, window.end))
-                else -> getString(R.string.tile_from, formatTime(this, window.start))
+                else -> settings.skipEndAt(ZonedDateTime.now())?.let {
+                    getString(R.string.tile_skipped, formatTime(this, it.toLocalTime()))
+                } ?: hoursSubtitle(window)
             }
         }
         tile.updateTile()
     }
+
+    // Not from nightActive: on Android 17 VolumeService applies the night after onClick
+    private fun hoursSubtitle(window: NightWindow): String =
+        when {
+            window.contains(LocalTime.now()) -> getString(R.string.tile_until, formatTime(this, window.end))
+            else -> getString(R.string.tile_from, formatTime(this, window.start))
+        }
 
     companion object {
         /** Asks the system to refresh the tile, if it is in the Quick Settings panel. */

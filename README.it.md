@@ -152,7 +152,8 @@ sha256sum -c SHA256SUMS
 ```
 
 **3. Provenienza della build.** Un'attestazione firmata dimostra che l'APK è stato
-prodotto dal workflow di release di questo repository a partire da un commit preciso:
+prodotto dal workflow di release di questo repository a partire da un commit preciso.
+Serve GitHub CLI 2.49 o più recente, con l'accesso fatto (`gh auth login`):
 
 ```
 gh attestation verify softring-<versione>.apk --repo nidamanx/softring
@@ -267,7 +268,6 @@ softring/
 ├── art/        icona, banner degli store e badge di installazione
 ├── config/     le sole autorizzazioni che l'APK può chiedere
 ├── fastlane/   testi e schermate degli store per lingua, changelog in inglese
-├── fdroid/     bozza della ricetta di build per F-Droid
 ├── keystore/   impronte dei certificati di firma
 ├── scripts/    script usati dai controlli automatici
 └── .github/    workflow di GitHub Actions

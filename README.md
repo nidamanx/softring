@@ -150,7 +150,8 @@ sha256sum -c SHA256SUMS
 ```
 
 **3. Build provenance.** A signed attestation proves the APK was produced by this
-repository's release workflow from a specific commit:
+repository's release workflow from a specific commit. Needs GitHub CLI 2.49 or newer,
+signed in (`gh auth login`):
 
 ```
 gh attestation verify softring-<version>.apk --repo nidamanx/softring
@@ -262,7 +263,6 @@ softring/
 ├── art/        icon, store banner and install badges
 ├── config/     the only permissions the APK may request
 ├── fastlane/   store texts and screenshots per language, changelogs in English
-├── fdroid/     draft of the F-Droid build recipe
 ├── keystore/   signing certificate fingerprints
 ├── scripts/    scripts used by the automated checks
 └── .github/    GitHub Actions workflows

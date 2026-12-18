@@ -43,6 +43,10 @@ class MainActivity : Activity() {
     /** Do Not Disturb access when the app was left, to notice it was just granted. */
     private var dndAccessAtPause: Boolean? = null
 
+    /** The open time picker and whether it edits the end time, kept across a rotation. */
+    private var timeDialog: TimePickerDialog? = null
+    private var timeDialogEditsEnd = false
+
     private lateinit var status: TextView
     private lateinit var switchEnabled: Switch
     private lateinit var valueStart: TextView
@@ -109,6 +113,24 @@ class MainActivity : Activity() {
         findViewById<View>(R.id.btn_info).setOnClickListener {
             startActivity(Intent(this, InfoActivity::class.java))
         }
+        // A rotation recreates the screen: reopen the time picker the user was using
+        savedInstanceState?.getBundle(KEY_TIME_DIALOG)?.let {
+            pickTime(savedInstanceState.getBoolean(KEY_TIME_DIALOG_END), it)
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        timeDialog?.takeIf { it.isShowing }?.let {
+            outState.putBoolean(KEY_TIME_DIALOG_END, timeDialogEditsEnd)
+            outState.putBundle(KEY_TIME_DIALOG, it.onSaveInstanceState())
+        }
+    }
+
+    override fun onDestroy() {
+        // Its state is already saved: closing it avoids a leaked window
+        timeDialog?.dismiss()
+        super.onDestroy()
     }
 
     override fun onResume() {
@@ -168,26 +190,32 @@ class MainActivity : Activity() {
     }
 
     private fun setUpTimeRows() {
-        findViewById<View>(R.id.row_start).setOnClickListener {
-            pickTime(settings.window.start) { settings.window = settings.window.copy(start = it) }
-        }
-        findViewById<View>(R.id.row_end).setOnClickListener {
-            pickTime(settings.window.end) { settings.window = settings.window.copy(end = it) }
-        }
+        findViewById<View>(R.id.row_start).setOnClickListener { pickTime(editsEnd = false) }
+        findViewById<View>(R.id.row_end).setOnClickListener { pickTime(editsEnd = true) }
     }
 
-    private fun pickTime(initial: LocalTime, onPicked: (LocalTime) -> Unit) {
-        TimePickerDialog(
+    /** Opens the time picker for the start or end time; [state] restores it after a rotation. */
+    private fun pickTime(editsEnd: Boolean, state: Bundle? = null) {
+        val window = settings.window
+        val initial = if (editsEnd) window.end else window.start
+        timeDialogEditsEnd = editsEnd
+        timeDialog = TimePickerDialog(
             this,
             { _, hour, minute ->
-                onPicked(LocalTime.of(hour, minute))
+                val picked = LocalTime.of(hour, minute)
+                val current = settings.window
+                settings.window = if (editsEnd) current.copy(end = picked) else current.copy(start = picked)
                 Engine.refresh(this, "app")
                 render()
             },
             initial.hour,
             initial.minute,
             DateFormat.is24HourFormat(this),
-        ).show()
+        ).apply {
+            state?.let { onRestoreInstanceState(it) }
+            setOnDismissListener { if (timeDialog === it) timeDialog = null }
+            show()
+        }
     }
 
     private fun setUpSeekBar(seek: SeekBar, stream: Int, save: (Int) -> Unit) {
@@ -333,5 +361,7 @@ class MainActivity : Activity() {
 
     private companion object {
         const val PREVIEW_DELAY_MS = 500L
+        const val KEY_TIME_DIALOG = "time_dialog"
+        const val KEY_TIME_DIALOG_END = "time_dialog_end"
     }
 }

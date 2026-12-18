@@ -12,6 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The About page also explains the start-up permission (re-applying your hours after
   a restart).
 
+### Fixed
+
+- The time picker stays open when the phone is rotated.
+- On the day the clock goes forward, a time in the skipped hour (e.g. 02:30) is no longer
+  shown an hour later.
+
 ## [1.0.0] - 2026-11-02
 
 First public release.

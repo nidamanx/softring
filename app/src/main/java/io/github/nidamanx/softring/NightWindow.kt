@@ -2,6 +2,7 @@
 
 package io.github.nidamanx.softring
 
+import java.time.Instant
 import java.time.LocalTime
 import java.time.ZonedDateTime
 
@@ -40,12 +41,34 @@ data class NightWindow(val start: LocalTime, val end: LocalTime) {
 
     data class Transition(val at: ZonedDateTime, val entersNight: Boolean)
 
-    /** True when the volume must be lowered: the app is on, and "always" or inside the window. */
-    fun shouldBeLowered(now: ZonedDateTime, enabled: Boolean, always: Boolean): Boolean =
-        enabled && (always || contains(now))
+    /**
+     * True when the volume must be lowered: the app is on, and "always" or inside the
+     * window, unless the user chose to skip this time (until [skippedUntil]).
+     */
+    fun shouldBeLowered(
+        now: ZonedDateTime,
+        enabled: Boolean,
+        always: Boolean,
+        skippedUntil: Instant? = null,
+    ): Boolean = enabled && (always || (contains(now) && !isSkipped(now, skippedUntil)))
+
+    /**
+     * When "skip this time" chosen at [now] ends, or null for an invalid window: inside
+     * the window, at its next start (the rest of this time is skipped); outside, at the
+     * start after the next one (the next time is skipped).
+     */
+    fun skipEnd(now: ZonedDateTime): ZonedDateTime? {
+        if (!isValid) return null
+        val nextStart = nextOccurrence(start, now)
+        return if (contains(now)) nextStart else nextOccurrence(start, nextStart)
+    }
 
     companion object {
         val DEFAULT = NightWindow(LocalTime.of(22, 0), LocalTime.of(7, 0))
+
+        /** True while a skip that ends at [skippedUntil] is in progress at [now]. */
+        fun isSkipped(now: ZonedDateTime, skippedUntil: Instant?): Boolean =
+            skippedUntil != null && now.toInstant().isBefore(skippedUntil)
 
         private fun nextOccurrence(time: LocalTime, now: ZonedDateTime): ZonedDateTime {
             // ZonedDateTime.with() moves a time that falls in a DST gap forward

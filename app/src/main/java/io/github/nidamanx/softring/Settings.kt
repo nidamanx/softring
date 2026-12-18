@@ -5,7 +5,9 @@ package io.github.nidamanx.softring
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
+import java.time.Instant
 import java.time.LocalTime
+import java.time.ZonedDateTime
 
 /**
  * App settings and runtime state.
@@ -24,12 +26,12 @@ class Settings(context: Context) {
     /** Off until the user turns it on: nothing changes right after installing. */
     var enabled: Boolean
         get() = prefs.getBoolean(KEY_ENABLED, false)
-        set(value) = prefs.edit().putBoolean(KEY_ENABLED, value).apply()
+        set(value) = save(clearSkip = value != enabled) { putBoolean(KEY_ENABLED, value) }
 
     /** Lowered all the time, not only during [window], until the app is switched off. */
     var always: Boolean
         get() = prefs.getBoolean(KEY_ALWAYS, false)
-        set(value) = prefs.edit().putBoolean(KEY_ALWAYS, value).apply()
+        set(value) = save(clearSkip = value != always) { putBoolean(KEY_ALWAYS, value) }
 
     /** The user said they use no modes: the Do Not Disturb access card is hidden. */
     var dndCardDismissed: Boolean
@@ -46,10 +48,32 @@ class Settings(context: Context) {
             LocalTime.ofSecondOfDay(prefs.getInt(KEY_START, NightWindow.DEFAULT.start.toSecondOfDay()).toLong()),
             LocalTime.ofSecondOfDay(prefs.getInt(KEY_END, NightWindow.DEFAULT.end.toSecondOfDay()).toLong()),
         )
-        set(value) = prefs.edit()
-            .putInt(KEY_START, value.start.toSecondOfDay())
-            .putInt(KEY_END, value.end.toSecondOfDay())
-            .apply()
+        set(value) = save(clearSkip = value != window) {
+            putInt(KEY_START, value.start.toSecondOfDay())
+            putInt(KEY_END, value.end.toSecondOfDay())
+        }
+
+    /** "Skip this time": the hours are not applied until then. Null when not skipping. */
+    var skippedUntil: Instant?
+        get() = prefs.getLong(KEY_SKIP_UNTIL, 0L).takeIf { it > 0 }?.let(Instant::ofEpochMilli)
+        set(value) {
+            val editor = prefs.edit()
+            if (value == null) editor.remove(KEY_SKIP_UNTIL) else editor.putLong(KEY_SKIP_UNTIL, value.toEpochMilli())
+            editor.apply()
+        }
+
+    /** End of the skip in progress at [now], or null. */
+    fun skipEndAt(now: ZonedDateTime): ZonedDateTime? =
+        skippedUntil?.takeIf { NightWindow.isSkipped(now, it) }?.atZone(now.zone)
+
+    // Switching off, choosing "always" or new hours cancels "skip this time". Only a real
+    // change does: restoring the screen after a rotation sets the same values again
+    private fun save(clearSkip: Boolean, change: SharedPreferences.Editor.() -> Unit) {
+        val editor = prefs.edit()
+        editor.change()
+        if (clearSkip) editor.remove(KEY_SKIP_UNTIL)
+        editor.apply()
+    }
 
     /** Night volume for calls (ringtone stream). */
     var nightRingVolume: Int
@@ -105,5 +129,6 @@ class Settings(context: Context) {
         private const val KEY_ACTIVE = "night_active"
         private const val KEY_SAVED_RING = "saved_ring_volume"
         private const val KEY_SAVED_NOTIFICATION = "saved_notification_volume"
+        private const val KEY_SKIP_UNTIL = "skip_until_epoch_millis"
     }
 }

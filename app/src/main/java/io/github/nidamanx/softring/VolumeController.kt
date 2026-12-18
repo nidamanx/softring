@@ -31,7 +31,7 @@ class VolumeController(private val context: Context) {
 
     /** Bring the system to the state required by the current time and settings. */
     fun applyCurrentState(now: ZonedDateTime = ZonedDateTime.now()) {
-        val lowered = settings.window.shouldBeLowered(now, settings.enabled, settings.always)
+        val lowered = settings.window.shouldBeLowered(now, settings.enabled, settings.always, settings.skippedUntil)
         DebugLog.add(context) {
             "  ${if (lowered) "lower" else "restore"} (nightActive=${settings.nightActive}, ringerAudible=${isRingerAudible()})"
         }

@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import java.time.Duration
+import java.time.Instant
 import java.time.ZonedDateTime
 
 /**
@@ -33,6 +34,7 @@ class AlarmScheduler(private val context: Context) {
         val alarm = nextAlarm(
             now, settings.window, settings.enabled, settings.nightActive, settings.always,
             daytimeSaved = !mustSaveDaytime(settings.savedRingVolume, settings.savedNotificationVolume),
+            skippedUntil = settings.skippedUntil,
         ) ?: return
 
         val triggerAt = alarm.at.toInstant().toEpochMilli()
@@ -83,6 +85,8 @@ internal data class Alarm(val at: ZonedDateTime, val exact: Boolean)
  * - the night is on but no daytime volume was saved ([daytimeSaved] false): it
  *   started on vibrate or silent, and the night volume applies once the sound is back.
  * Retries need not be exact, but on Android 17+ [AlarmScheduler] makes every alarm exact.
+ * A skip ([skippedUntil]) always ends at a start of the window, so that transition's alarm
+ * lowers the volume again.
  */
 internal fun nextAlarm(
     now: ZonedDateTime,
@@ -91,9 +95,10 @@ internal fun nextAlarm(
     nightActive: Boolean,
     always: Boolean = false,
     daytimeSaved: Boolean = true,
+    skippedUntil: Instant? = null,
 ): Alarm? {
     val transition = if (enabled && !always) window.nextTransition(now) else null
-    val lowered = window.shouldBeLowered(now, enabled, always)
+    val lowered = window.shouldBeLowered(now, enabled, always, skippedUntil)
     val restorePending = nightActive && !lowered
     val nightPending = nightActive && lowered && !daytimeSaved
     val retry = if (restorePending || nightPending) now.plus(RESTORE_RETRY) else null
